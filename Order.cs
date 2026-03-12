@@ -1,3 +1,5 @@
+using System.Diagnostics.Contracts;
+
 class Order
 {
 
@@ -6,6 +8,8 @@ class Order
     private bool IsPaid;
     private Customer customer;
     private List<Product> products;
+    private static int nextId = 1;
+    private int id;
     public int orderNumber 
     {
         get { return OrderNumber; }
@@ -30,11 +34,16 @@ class Order
 
     public List<Product> Products
     {
-        get {return Products;}
+        get {return products;}
         set {products = value;}
     }
 
-    public Order() {}
+    public void addProduct(Product product)
+    {
+        products.Add(product);
+    }
+
+    public Order() {id = nextId++;}
     public Order(int orderNumber, int totalAmount, bool isPaid, Customer customer, List<Product> products)
     {
         this.orderNumber = orderNumber;
@@ -42,5 +51,27 @@ class Order
         this.isPaid = isPaid;
         this.Customer = customer;
         this.Products = products;
+        id = nextId++;
+    }
+
+    public void displayProducts()
+    {
+        Console.WriteLine("Liste des produits : ");
+        foreach(Product p in products)
+        {
+            Console.WriteLine($"- {p.name}");
+        }
+    }
+
+    public double CalculateTotal()
+    {
+
+        double total = 0;
+        foreach(Product p in products)
+        {
+            total += p.price;
+        }
+
+        return total;
     }
 }
